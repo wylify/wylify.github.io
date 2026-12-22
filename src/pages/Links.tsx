@@ -1,13 +1,10 @@
 import GlassCard from "../components/GlassCard";
-import { Github, Twitter, Instagram, Linkedin, Mail, Globe, ArrowUpRight, AudioWaveform } from "lucide-react";
+import { Github, Instagram, ArrowUpRight, AudioWaveform } from "lucide-react";
+import { photos } from "../data/photos";
 
 const links = [
-  { label: "Official Website", icon: Globe, url: "#" },
-  { label: "GitHub Portfolio", icon: Github, url: "#" },
-  { label: "Twitter / X", icon: Twitter, url: "#" },
+  { label: "GitHub", icon: Github, url: "https://github.com/wylify" },
   { label: "Instagram", icon: Instagram, url: "https://instagram.com/wylify" },
-  { label: "LinkedIn", icon: Linkedin, url: "#" },
-  { label: "Contact Me", icon: Mail, url: "#" },
   { label: "Soundcloud", icon: AudioWaveform, url: "https://soundcloud.com/wylify" },
 ];
 
@@ -18,7 +15,7 @@ export default function Links() {
         <div className="text-center space-y-6">
           <div className="w-24 h-24 rounded-full overflow-hidden border border-white/10 mx-auto">
             <img
-              src="https://picsum.photos/seed/avatar/200/200"
+              src={photos[0].url}
               alt="Avatar"
               className="w-full h-full object-cover grayscale"
               referrerPolicy="no-referrer"
@@ -26,7 +23,7 @@ export default function Links() {
           </div>
           <div className="space-y-2">
             <h1 className="text-5xl font-display tracking-tighter">CONNECT.</h1>
-            <p className="text-sm text-white/40 font-mono uppercase tracking-widest">Digital Presence / 2024</p>
+            <p className="text-sm text-white/60 font-mono uppercase tracking-widest">Digital Presence</p>
           </div>
         </div>
 
@@ -54,7 +51,7 @@ export default function Links() {
         </div>
 
         <div className="text-center">
-          <p className="text-[10px] font-mono text-white/10 uppercase tracking-[0.3em]">
+          <p className="text-[10px] font-mono text-white/45 uppercase tracking-[0.3em]">
             © 2026 Filip Cernak. ALL RIGHTS RESERVED.
           </p>
         </div>

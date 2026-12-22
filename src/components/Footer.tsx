@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { Github, Twitter, Instagram, Linkedin, Mail, ArrowUpRight, AudioWaveform } from "lucide-react";
+import { Github, Instagram, ArrowUpRight, AudioWaveform } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -12,16 +12,16 @@ export default function Footer() {
           {/* Brand Section */}
           <div className="space-y-6">
             <h2 className="text-3xl font-display tracking-tighter">Fin.</h2>
-            <p className="text-sm text-white/40 leading-relaxed max-w-xs">
-              You have reached the botom of the site.
+            <p className="text-sm text-white/60 leading-relaxed max-w-xs">
+              You have reached the bottom of the site.
             </p>
           </div>
 
           {/* Navigation */}
           <div className="space-y-6">
-            <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/20">Navigation</h4>
+            <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/50">Navigation</h4>
             <ul className="space-y-3">
-              {["About", "Gallery", "Journal", "Links"].map((label) => (
+              {["About", "Projects", "Gallery", "Journal", "Links"].map((label) => (
                 <li key={label}>
                   <NavLink to={`/${label.toLowerCase()}`} className="text-sm text-white/60 hover:text-white transition-colors flex items-center gap-2 group">
                     {label} <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -33,14 +33,14 @@ export default function Footer() {
 
           {/* Socials */}
           <div className="space-y-6">
-            <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/20">Connect</h4>
+            <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/50">Connect</h4>
             <div className="flex flex-wrap gap-4">
               {[
-                { icon: Instagram, label: "Instagram" },
-                { icon: AudioWaveform, label: "Soundcloud" },
-                { icon: Linkedin, label: "LinkedIn" },
+                { icon: Instagram, label: "Instagram", url: "https://instagram.com/wylify" },
+                { icon: AudioWaveform, label: "Soundcloud", url: "https://soundcloud.com/wylify" },
+                { icon: Github, label: "GitHub", url: "https://github.com/wylify" },
               ].map((social) => (
-                <a key={social.label} href="#" className="w-10 h-10 flex items-center justify-center border border-white/10 rounded-full hover:bg-white hover:text-obsidian transition-all">
+                <a key={social.label} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="w-10 h-10 flex items-center justify-center border border-white/10 rounded-full hover:bg-white hover:text-obsidian transition-all">
                   <social.icon size={18} strokeWidth={1.5} />
                 </a>
               ))}
@@ -49,19 +49,19 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="space-y-6">
-            <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/20">Say Hello</h4>
-            <a href="mailto:hello@studio.com" className="text-xl font-display hover:text-brutal-red transition-colors flex items-center gap-2 group">
-              hello@studio.com <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+            <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/50">Say Hello</h4>
+            <a href="https://instagram.com/wylify" target="_blank" rel="noopener noreferrer" className="text-xl font-display hover:text-brutal-red transition-colors flex items-center gap-2 group">
+              @wylify <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 transition-opacity" />
             </a>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 gap-6 relative">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-white/20">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-white/50">
             © 2026 Filip Cernak. All Rights Reserved.
           </div>
-          <div className="flex gap-8 text-[10px] font-mono uppercase tracking-widest text-white/20">
+          <div className="flex gap-8 text-[10px] font-mono uppercase tracking-widest text-white/50">
             <NavLink to="/privacy" className="hover:text-white transition-colors">Privacy Policy</NavLink>
             <NavLink to="/terms" className="hover:text-white transition-colors">Terms of Service</NavLink>
           </div>

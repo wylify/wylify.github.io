@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Gallery from "./pages/Gallery";
 import About from "./pages/About";
+import Projects from "./pages/Projects";
 import JournalIndex from "./pages/JournalIndex";
 import JournalPost from "./pages/JournalPost";
 import Links from "./pages/Links";
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/journal" element={<JournalIndex />} />
           <Route path="/journal/:id" element={<JournalPost />} />
           <Route path="/links" element={<Links />} />

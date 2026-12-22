@@ -33,7 +33,7 @@ export default function NotFound() {
           transition={{ delay: 0.4 }}
           className="space-y-6"
         >
-          <p className="text-white/40 font-mono text-sm md:text-base uppercase tracking-widest max-w-md mx-auto leading-relaxed">
+          <p className="text-white/60 font-mono text-sm md:text-base uppercase tracking-widest max-w-md mx-auto leading-relaxed">
             The page you are looking for has been swallowed by the dark or never existed in this dimension.
           </p>
 

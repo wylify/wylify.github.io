@@ -1,13 +1,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-
-interface GalleryImage {
-  id: string;
-  url: string;
-  title: string;
-  tagId: string;
-}
+import { photos } from "../data/photos";
+import { projects } from "../data/projects";
 
 interface Tag {
   id: string;
@@ -25,56 +20,19 @@ const tags: Tag[] = [
   { id: "experiments", label: "05", short: "Ex", title: "Experiments", subtitle: "RESEARCH" },
 ];
 
-const rawImages: GalleryImage[] = [
-  // Photography (9 images)
-  { id: "ph-1", tagId: "photography", url: "https://res.cloudinary.com/dwdjqhjs4/image/upload/v1777184682/2026-02-20_15-09-58_u2ye8z.jpg", title: "Shibuya" },
-  { id: "ph-2", tagId: "photography", url: "https://picsum.photos/seed/ph2/800/800", title: "Street Life" },
-  { id: "ph-3", tagId: "photography", url: "https://picsum.photos/seed/ph3/800/800", title: "Neon Nights" },
-  { id: "ph-4", tagId: "photography", url: "https://picsum.photos/seed/ph4/800/800", title: "Morning Mist" },
-  { id: "ph-5", tagId: "photography", url: "https://picsum.photos/seed/ph5/800/800", title: "Shadows" },
-  { id: "ph-6", tagId: "photography", url: "https://picsum.photos/seed/ph6/800/800", title: "Urban Soul" },
-  { id: "ph-7", tagId: "photography", url: "https://picsum.photos/seed/ph7/800/800", title: "Grit" },
-  { id: "ph-8", tagId: "photography", url: "https://picsum.photos/seed/ph8/800/800", title: "Contrast" },
-  { id: "ph-9", tagId: "photography", url: "https://picsum.photos/seed/ph9/800/800", title: "Grain" },
-
-  // Travels (6 images)
-  { id: "tr-1", tagId: "travels", url: "https://picsum.photos/seed/tr1/800/800", title: "Kyoto Temple" },
-  { id: "tr-2", tagId: "travels", url: "https://picsum.photos/seed/tr2/800/800", title: "Osaka Food" },
-  { id: "tr-3", tagId: "travels", url: "https://picsum.photos/seed/tr3/800/800", title: "Nara Deer" },
-  { id: "tr-4", tagId: "travels", url: "https://picsum.photos/seed/tr4/800/800", title: "Fuji Peak" },
-  { id: "tr-5", tagId: "travels", url: "https://picsum.photos/seed/tr5/800/800", title: "Market Stroll" },
-  { id: "tr-6", tagId: "travels", url: "https://picsum.photos/seed/tr6/800/800", title: "Train Ride" },
-
-  // Projects (4 images)
-  { id: "pr-1", tagId: "projects", url: "https://picsum.photos/seed/pr1/800/800", title: "Brutal Web" },
-  { id: "pr-2", tagId: "projects", url: "https://picsum.photos/seed/pr2/800/800", title: "Glass UI" },
-  { id: "pr-3", tagId: "projects", url: "https://picsum.photos/seed/pr3/800/800", title: "Dark System" },
-  { id: "pr-4", tagId: "projects", url: "https://picsum.photos/seed/pr4/800/800", title: "Creative Deck" },
-
-  // Journal (7 images)
-  { id: "jo-1", tagId: "journal", url: "https://picsum.photos/seed/jo1/800/800", title: "Desk Setup" },
-  { id: "jo-2", tagId: "journal", url: "https://picsum.photos/seed/jo2/800/800", title: "Sketchbook" },
-  { id: "jo-3", tagId: "journal", url: "https://picsum.photos/seed/jo3/800/800", title: "Code Snippet" },
-  { id: "jo-4", tagId: "journal", url: "https://picsum.photos/seed/jo4/800/800", title: "Evening Coffee" },
-  { id: "jo-5", tagId: "journal", url: "https://picsum.photos/seed/jo5/800/800", title: "New Lens" },
-  { id: "jo-6", tagId: "journal", url: "https://picsum.photos/seed/jo6/800/800", title: "Reading List" },
-  { id: "jo-7", tagId: "journal", url: "https://picsum.photos/seed/jo7/800/800", title: "Studio Light" },
-
-  // Experiments (5 images)
-  { id: "ex-1", tagId: "experiments", url: "https://picsum.photos/seed/ex1/800/800", title: "Glitch Study" },
-  { id: "ex-2", tagId: "experiments", url: "https://picsum.photos/seed/ex2/800/800", title: "Particle Flow" },
-  { id: "ex-3", tagId: "experiments", url: "https://picsum.photos/seed/ex3/800/800", title: "Noise Field" },
-  { id: "ex-4", tagId: "experiments", url: "https://picsum.photos/seed/ex4/800/800", title: "Color Bleed" },
-  { id: "ex-5", tagId: "experiments", url: "https://picsum.photos/seed/ex5/800/800", title: "Motion Blur" },
+const rawImages = [
+  ...photos,
+  ...projects.map((p) => ({ id: p.id, tagId: "projects", url: p.image, title: p.title })),
 ];
+const usedTags = tags.filter((t) => rawImages.some((img) => img.tagId === t.id));
 
 export default function Gallery() {
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredTags = useMemo(() => {
-    if (!activeTag) return tags;
-    return tags.filter(t => t.id === activeTag);
+    if (!activeTag) return usedTags;
+    return usedTags.filter(t => t.id === activeTag);
   }, [activeTag]);
 
   const allFilteredImages = useMemo(() => {
@@ -118,22 +76,22 @@ export default function Gallery() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div className="space-y-4">
           <h1 className="text-6xl md:text-8xl font-display tracking-tighter">GALLERY.</h1>
-          <p className="text-white/40 font-mono uppercase tracking-widest text-xs">Curated visual studies / 2026</p>
+          <p className="text-white/60 font-mono uppercase tracking-widest text-xs">Curated visual studies / 2026</p>
         </div>
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 pb-4 border-b border-white/5">
           <button 
             onClick={() => setActiveTag(null)}
-            className={`px-4 py-2 text-[10px] font-mono uppercase tracking-widest border transition-all ${!activeTag ? 'bg-white text-obsidian border-white' : 'border-white/10 text-white/40 hover:border-white/30 hover:text-white'}`}
+            className={`px-4 py-2 text-[10px] font-mono uppercase tracking-widest border transition-all ${!activeTag ? 'bg-white text-obsidian border-white' : 'border-white/10 text-white/60 hover:border-white/30 hover:text-white'}`}
           >
             All
           </button>
-          {tags.map(tag => (
+          {usedTags.map(tag => (
             <button 
               key={tag.id}
               onClick={() => setActiveTag(tag.id)}
-              className={`px-4 py-2 text-[10px] font-mono uppercase tracking-widest border transition-all ${activeTag === tag.id ? 'bg-white text-obsidian border-white' : 'border-white/10 text-white/40 hover:border-white/30 hover:text-white'}`}
+              className={`px-4 py-2 text-[10px] font-mono uppercase tracking-widest border transition-all ${activeTag === tag.id ? 'bg-white text-obsidian border-white' : 'border-white/10 text-white/60 hover:border-white/30 hover:text-white'}`}
             >
               {tag.title}
             </button>
@@ -154,12 +112,12 @@ export default function Gallery() {
             <div key={tag.id} className="col-span-3 grid grid-cols-3 border-white/10">
               {/* Tag Header: Spans 2 squares */}
               <div className="col-span-2 bg-obsidian border-b border-r border-white/10 p-6 md:p-6 flex flex-col justify-between group overflow-hidden">
-                <span className="text-[12px] font-mono text-white/30 uppercase tracking-widest leading-none">{tag.label}</span>
+                <span className="text-[12px] font-mono text-white/55 uppercase tracking-widest leading-none">{tag.label}</span>
                 <div>
                   <h2 className="text-xl md:text-xl lg:text-xl xl:text-xl font-display tracking-tighter leading-[0.8] text-white group-hover:text-brutal-red transition-colors uppercase">
                     {tag.title}
                   </h2>
-                  <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-white/20 mt-2">{tag.subtitle}</p>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-white/50 mt-2">{tag.subtitle}</p>
                 </div>
               </div>
 

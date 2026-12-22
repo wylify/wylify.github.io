@@ -2,30 +2,15 @@ import { useState, useCallback, useEffect, useRef, MouseEvent } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import { ChevronDown, ArrowRight, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import ProjectCard from "../components/ProjectCard";
+import { projects } from "../data/projects";
+import { photos } from "../data/photos";
+import { posts } from "../data/journal";
 
-const heroImages = [
-  { url: "https://res.cloudinary.com/dwdjqhjs4/image/upload/v1777184682/2026-02-20_15-09-58_u2ye8z.jpg", title: "Photography" },
-  { url: "https://picsum.photos/seed/hero1/1200/800", title: "Travels" },
-  { url: "https://picsum.photos/seed/hero2/1200/800", title: "Projects" },
-  { url: "https://picsum.photos/seed/hero3/1200/800", title: "Journal" },
-  { url: "https://picsum.photos/seed/hero4/1200/800", title: "Experiments" },
-];
-
-const galleryImages = [
-  { url: "https://res.cloudinary.com/dwdjqhjs4/image/upload/v1777184682/2026-02-20_15-09-58_u2ye8z.jpg", title: "Shibuya, 2026" },
-  { url: "https://picsum.photos/seed/gal2/800/800", title: "Urban Geometry" },
-  { url: "https://picsum.photos/seed/gal3/800/800", title: "Light Study" },
-  { url: "https://picsum.photos/seed/gal4/800/800", title: "Minimalist Space" },
-  { url: "https://picsum.photos/seed/gal5/800/800", title: "Texture & Depth" },
-  { url: "https://picsum.photos/seed/gal6/800/800", title: "Void Exploration" },
-];
-
-const journalPosts = [
-  { id: "post-1", title: "The Ethics of Visual Weight", date: "Oct 24, 2023" },
-  { id: "post-2", title: "Glassmorphism in 2024", date: "Sep 12, 2023" },
-  { id: "post-3", title: "Brutalist Design Systems", date: "Aug 05, 2023" },
-  { id: "post-4", title: "The Power of Negative Space", date: "Jul 18, 2023" },
-  { id: "post-5", title: "Future of Web Interaction", date: "Jun 30, 2023" },
+const heroSlides = [
+  { url: photos[0].url, title: "Photography", to: "/gallery" },
+  { url: "projects/project-rally.jpg", title: "Projects", to: "/projects" },
+  { url: "", title: "Journal", to: "/journal" },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -204,17 +189,15 @@ function HeroImage({ img, progress, centerPoint, step }: { img: any, progress: a
   return (
     <motion.div 
       style={{ scale, opacity }}
-      className="relative flex-shrink-0 w-[70vw] md:w-[50vw] aspect-[4/5] md:aspect-video overflow-hidden border border-black/10 shadow-2xl z-20"
+      className="relative flex-shrink-0 bg-brutal-grey w-[70vw] md:w-[50vw] aspect-[4/5] md:aspect-video overflow-hidden border border-black/10 shadow-2xl z-20"
     >
-      <img 
-        src={img.url} 
-        alt={img.title} 
-        className="w-full h-full object-cover"
-        referrerPolicy="no-referrer"
-      />
+      {img.url && (
+        <img src={img.url} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
         <h2 className="text-3xl md:text-5xl font-display tracking-tighter text-white">{img.title}</h2>
       </div>
+      <Link to={img.to} aria-label={`Go to ${img.title}`} className="absolute inset-0" />
     </motion.div>
   );
 }
@@ -225,13 +208,13 @@ export default function Home() {
 
   const handleNext = useCallback(() => {
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % galleryImages.length);
+      setLightboxIndex((lightboxIndex + 1) % photos.length);
     }
   }, [lightboxIndex]);
 
   const handlePrev = useCallback(() => {
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex - 1 + galleryImages.length) % galleryImages.length);
+      setLightboxIndex((lightboxIndex - 1 + photos.length) % photos.length);
     }
   }, [lightboxIndex]);
 
@@ -254,13 +237,14 @@ export default function Home() {
     offset: ["start start", "end end"]
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-80%"]);
-  const springX = useSpring(x, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const springProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  // --step is one slide plus one gap, so the last slide ends up centred.
+  const x = useTransform(springProgress, (v) => `calc(${-v * (heroSlides.length - 1)} * var(--step))`);
 
   return (
     <div className="relative">
       {/* Hero Section - Sticky Scroll */}
-      <section ref={containerRef} className="relative h-[400vh]">
+      <section ref={containerRef} className="relative h-[200vh]">
         <div className="sticky top-0 h-screen w-full overflow-hidden vignette-grain">
           {/* Interactive Grid */}
           <SoftGrid />
@@ -270,13 +254,13 @@ export default function Home() {
 
           <div className="h-full relative z-20 flex items-center">
             <motion.div 
-              style={{ x: springX }}
-              className="flex items-center px-[15vw] md:px-[25vw] gap-8 md:gap-16"
+              style={{ x }}
+              className="flex items-center [--step:calc(70vw+2rem)] md:[--step:calc(50vw+4rem)] px-[15vw] md:px-[25vw] gap-8 md:gap-16"
             >
-              {heroImages.map((img, index) => {
+              {heroSlides.map((img, index) => {
                 // Calculate scale based on scroll progress
                 // Each image is centered at a certain progress point
-                const step = 1 / (heroImages.length - 1);
+                const step = 1 / (heroSlides.length - 1);
                 const centerPoint = index * step;
                 
                 return (
@@ -320,14 +304,13 @@ export default function Home() {
           <div className="space-y-12">
             <h2 className="text-6xl md:text-8xl font-display tracking-tighter leading-none">
               Filip <br />
-              <span className="text-outline">Cernak</span> <br />
               Cernak
             </h2>
             <div className="max-w-md space-y-6">
               <p className="text-xl text-white/60 leading-relaxed">
                 A minimalist space designed to showcase digital media, record memories, share passion for photography and art.
               </p>
-              <p className="text-sm text-white/40 leading-relaxed">
+              <p className="text-sm text-white/60 leading-relaxed">
                 Designing and creating a personal space, outside of large platforms and with full control over content.
               </p>
               <Link to="/about" className="inline-flex items-center gap-4 text-sm font-mono uppercase tracking-widest group">
@@ -338,17 +321,32 @@ export default function Home() {
           <div className="relative">
             <div className="aspect-[3/4] overflow-hidden border border-white/10">
               <img 
-                src="https://picsum.photos/seed/about/800/1200" 
-                alt="About" 
+                src={photos[0].url} 
+                alt={photos[0].title} 
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="absolute -bottom-10 -left-10 w-40 h-40 border border-white/10 bg-obsidian p-4 hidden md:block">
-              <div className="w-full h-full border border-white/5 flex items-center justify-center text-[10px] font-mono text-white/20 uppercase text-center">
-                Est. 2024 <br /> Studio.
+              <div className="w-full h-full border border-white/5 flex items-center justify-center text-[10px] font-mono text-white/50 uppercase text-center">
+                Est. 2024 <br /> Filip.
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section className="px-6 md:px-12 py-20 border-t border-white/10">
+        <div className="max-w-7xl mx-auto space-y-20">
+          <div className="flex justify-between items-end">
+            <h2 className="text-5xl md:text-7xl font-display tracking-tighter">PROJECTS.</h2>
+            <Link to="/projects" className="text-xs font-mono uppercase tracking-widest text-white/60 hover:text-white transition-colors">View All</Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.slice(0, 3).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
           </div>
         </div>
       </section>
@@ -358,10 +356,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto space-y-20">
           <div className="flex justify-between items-end">
             <h2 className="text-5xl md:text-7xl font-display tracking-tighter">GALLERY.</h2>
-            <Link to="/gallery" className="text-xs font-mono uppercase tracking-widest text-white/40 hover:text-white transition-colors">View All</Link>
+            <Link to="/gallery" className="text-xs font-mono uppercase tracking-widest text-white/60 hover:text-white transition-colors">View All</Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
-            {galleryImages.map((img, index) => (
+            {photos.map((img, index) => (
               <div 
                 key={index} 
                 className="relative aspect-square overflow-hidden group cursor-pointer border border-white/5"
@@ -387,7 +385,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-20">
           <div className="space-y-8">
             <h2 className="text-5xl font-display tracking-tighter">JOURNAL.</h2>
-            <p className="text-sm text-white/40 leading-relaxed">
+            <p className="text-sm text-white/60 leading-relaxed">
               Exploration and documenting of photography, design, technology, and travels. Updated occasionally.
             </p>
             <Link to="/journal" className="inline-flex items-center gap-4 text-sm font-mono uppercase tracking-widest group text-brutal-red">
@@ -395,17 +393,17 @@ export default function Home() {
             </Link>
           </div>
           <div className="lg:col-span-2 divide-y divide-white/10">
-            {journalPosts.map((post) => (
+            {posts.map((post) => (
               <Link 
                 key={post.id} 
                 to={`/journal/${post.id}`}
                 className="flex items-center justify-between py-8 group"
               >
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest">{post.date}</span>
+                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-widest">{post.date}</span>
                   <h3 className="text-2xl font-display group-hover:text-brutal-red transition-colors">{post.title}</h3>
                 </div>
-                <ArrowUpRight size={24} className="text-white/10 group-hover:text-white transition-colors" />
+                <ArrowUpRight size={24} className="text-white/45 group-hover:text-white transition-colors" />
               </Link>
             ))}
           </div>
@@ -423,8 +421,8 @@ export default function Home() {
           >
             <div className="relative w-full h-full flex items-center justify-center">
               <img 
-                src={galleryImages[lightboxIndex].url} 
-                alt={galleryImages[lightboxIndex].title} 
+                src={photos[lightboxIndex].url} 
+                alt={photos[lightboxIndex].title} 
                 className="max-w-full max-h-full object-contain"
                 referrerPolicy="no-referrer"
               />
@@ -435,6 +433,7 @@ export default function Home() {
               >
                 <X size={32} />
               </button>
+              {photos.length > 1 && (<>
               <div className="absolute top-1/2 -left-12 -translate-y-1/2">
                 <button 
                   className="p-4 hover:text-brutal-red transition-colors"
@@ -451,8 +450,9 @@ export default function Home() {
                   <ChevronRight size={40} />
                 </button>
               </div>
+              </>)}
               <div className="absolute -bottom-12 left-0 right-0 text-center">
-                <h4 className="text-xl font-display tracking-tighter">{galleryImages[lightboxIndex].title}</h4>
+                <h4 className="text-xl font-display tracking-tighter">{photos[lightboxIndex].title}</h4>
               </div>
             </div>
           </motion.div>
