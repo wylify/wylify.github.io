@@ -15,6 +15,7 @@ export default function Navbar() {
 
   const navLinks = [
     { path: "/about", label: "About" },
+    { path: "/projects", label: "Projects" },
     { path: "/gallery", label: "Gallery" },
     { path: "/journal", label: "Journal" },
     { path: "/links", label: "Links" }
@@ -35,7 +36,7 @@ export default function Navbar() {
         </div>
 
         {/* Status Section (Technical feel) */}
-        <div className="hidden lg:flex flex-col justify-center px-6 border-r border-white/10 text-[10px] font-mono text-white/40 uppercase leading-tight">
+        <div className="hidden xl:flex flex-col justify-center px-6 border-r border-white/10 text-[10px] font-mono text-white/40 uppercase leading-tight">
           <div>Status: Active</div>
           <div>Location: 51.5074° N, 0.1278° W</div>
           <div className="text-brutal-red">System: Online</div>
@@ -49,7 +50,7 @@ export default function Navbar() {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) => `
-                  relative flex items-center px-8 border-r border-white/10 text-xs font-mono uppercase tracking-widest transition-all
+                  relative flex items-center px-4 xl:px-8 border-r border-white/10 text-xs font-mono uppercase tracking-widest transition-all
                   ${isActive ? "bg-white text-obsidian" : "hover:bg-white/5 text-white/60 hover:text-white"}
                 `}
               >
@@ -70,7 +71,7 @@ export default function Navbar() {
         </div>
 
         {/* Right Section (Brutalist details) */}
-        <div className="hidden md:flex items-center px-8 border-l border-white/10">
+        <div className="hidden xl:flex items-center px-8 border-l border-white/10">
           <div className="flex items-center gap-4">
             <div className="w-2 h-2 rounded-full bg-brutal-red animate-pulse" />
             <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">

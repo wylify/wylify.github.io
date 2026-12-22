@@ -2,6 +2,8 @@ import { useState, useCallback, useEffect, useRef, MouseEvent } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import { ChevronDown, ArrowRight, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import ProjectCard from "../components/ProjectCard";
+import { projects } from "../data/projects";
 
 const heroImages = [
   { url: "https://res.cloudinary.com/dwdjqhjs4/image/upload/v1777184682/2026-02-20_15-09-58_u2ye8z.jpg", title: "Photography" },
@@ -349,6 +351,21 @@ export default function Home() {
                 Est. 2024 <br /> Studio.
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section className="px-6 md:px-12 py-20 border-t border-white/10">
+        <div className="max-w-7xl mx-auto space-y-20">
+          <div className="flex justify-between items-end">
+            <h2 className="text-5xl md:text-7xl font-display tracking-tighter">PROJECTS.</h2>
+            <Link to="/projects" className="text-xs font-mono uppercase tracking-widest text-white/40 hover:text-white transition-colors">View All</Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.slice(0, 3).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
           </div>
         </div>
       </section>

@@ -21,7 +21,7 @@ export default function Footer() {
           <div className="space-y-6">
             <h4 className="text-[10px] font-mono uppercase tracking-widest text-white/20">Navigation</h4>
             <ul className="space-y-3">
-              {["About", "Gallery", "Journal", "Links"].map((label) => (
+              {["About", "Projects", "Gallery", "Journal", "Links"].map((label) => (
                 <li key={label}>
                   <NavLink to={`/${label.toLowerCase()}`} className="text-sm text-white/60 hover:text-white transition-colors flex items-center gap-2 group">
                     {label} <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
