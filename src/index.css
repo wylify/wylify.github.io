@@ -74,7 +74,7 @@
   }
 
   .text-outline {
-    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.2);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
     color: transparent;
   }
 

@@ -24,7 +24,7 @@ export default function ProjectCard({ project }: { project: Project; key?: strin
         <p className="text-sm text-white/60 leading-relaxed">{project.description}</p>
         <ul className="flex flex-wrap gap-2">
           {project.stack.map((item) => (
-            <li key={item} className="border border-white/10 px-2 py-1 text-[10px] font-mono uppercase tracking-widest text-white/40">
+            <li key={item} className="border border-white/10 px-2 py-1 text-[10px] font-mono uppercase tracking-widest text-white/60">
               {item}
             </li>
           ))}

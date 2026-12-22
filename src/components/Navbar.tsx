@@ -36,7 +36,7 @@ export default function Navbar() {
         </div>
 
         {/* Status Section (Technical feel) */}
-        <div className="hidden xl:flex flex-col justify-center px-6 border-r border-white/10 text-[10px] font-mono text-white/40 uppercase leading-tight">
+        <div className="hidden xl:flex flex-col justify-center px-6 border-r border-white/10 text-[10px] font-mono text-white/60 uppercase leading-tight">
           <div>Status: Active</div>
           <div>Location: 51.5074° N, 0.1278° W</div>
           <div className="text-brutal-red">System: Online</div>
@@ -70,15 +70,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Right Section (Brutalist details) */}
-        <div className="hidden xl:flex items-center px-8 border-l border-white/10">
-          <div className="flex items-center gap-4">
-            <div className="w-2 h-2 rounded-full bg-brutal-red animate-pulse" />
-            <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">
-              Next Availability: May 2024
-            </span>
-          </div>
-        </div>
       </div>
 
       {/* Mobile Navigation Overlay */}
@@ -106,7 +97,7 @@ export default function Navbar() {
               ))}
               
               {/* Mobile Status Info */}
-              <div className="px-6 py-8 flex flex-col gap-2 text-[10px] font-mono text-white/40 uppercase leading-tight bg-white/5">
+              <div className="px-6 py-8 flex flex-col gap-2 text-[10px] font-mono text-white/60 uppercase leading-tight bg-white/5">
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-brutal-red animate-pulse" />
                   <span className="text-white">Status: Active</span>
